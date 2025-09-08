@@ -1,122 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Document</title>
+  <title>Űrlap példa</title>
   <style>
-    #container{
+    #formContainer{
       display: flex;
-      height: 100px;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: antiquewhite;
+      padding: 10px;
     }
     p{
       margin: 5px;
     }
-    body{
-      background-color: antiquewhite;
-    }
     .center {
-  margin: 0;
-  position: absolute;
-  left: 30%;
-  -ms-transform: translate(0%, -50%);
-  transform: translate(0%, -50%);
-}
-button{
-  width: 80vh;
-  background-color: lightgoldenrodyellow;
-}
+      margin: 0;
+      position: absolute;
+      left: 30%;
+      transform: translate(0%, -50%);
+    }
+    button{
+      width: 80vh;
+      background-color: lightgoldenrodyellow;
+    }
+    body{
+      background-color: beige;
+    }
   </style>
-  </head>
+</head>
 <body>
-  <form onsubmit="handleClick(event)">
-    <div id="container">
-    <p>Név <input type="text" id="elso" placeholder="Gergő" /></p>
-    <p> Irányítószám <input type="number" id="masodik" placeholder="5400" /></p>
-    <p> Település <input type="text" id="harmadik" placeholder="Mezőtúr" /></p>
-    <p> Közterület <input type="text" id="negyedik" placeholder="Utca" /></p>
-    <p> Házszám <input type="number" id="otodik" placeholder="23" /></p>
-    
-  </div>
-  <div class="container"><div class="center"><button type="submit" id="gomb">Mentés</button></div></div>
+  <form onsubmit="handleForm(event)">
+    <div id="formContainer">
+      <p>Név <input type="text" id="nev" placeholder="Gergő" /></p>
+      <p>Irányítószám <input type="number" id="iranyitoszam" placeholder="5400" /></p>
+      <p>Település <input type="text" id="telepules" placeholder="Mezőtúr" /></p>
+      <p>Közterület <input type="text" id="kozterulet" placeholder="Utca" /></p>
+      <p>Házszám <input type="number" id="hazszam" placeholder="23" /></p>
+    </div>
+    <div class="container">
+      <div class="center">
+        <button type="submit" id="mentesGomb">Mentés</button>
+      </div>
+    </div>
   </form>
 
-
   <div id="labels">
-    <p id="labelElso">Név: N/A</p>
-    <p id="labelMasodik">Irányítószám: N/A</p>
-    <p id="labelHarmadik">Település: N/A</p>
-    <p id="labelNegyedik">Közterület: N/A</p>
-    <p id="labelOtodik">Házszám: N/A</p>
+    <p id="labelNev">Név: N/A</p>
+    <p id="labelIranyitoszam">Irányítószám: N/A</p>
+    <p id="labelTelepules">Település: N/A</p>
+    <p id="labelKozterulet">Közterület: N/A</p>
+    <p id="labelHazszam">Házszám: N/A</p>
   </div>
+
   <h2>Színválasztás:<span id="colorOutput"></span></h2>
-  <label >piros</label>
-  
-      <input type="range" min="0" max="255" value="0" class="slider" id="myRange">
-      <label >zöld</label>
-  
-      <input type="range" min="0" max="255" value="0" class="slider" id="myRange2">
-      <label >kék</label>
-      <input type="range" min="0" max="255" value="0" class="slider" id="myRange3">
-</body>
-<script>
-  function changeColor(){
+  <label>Piros</label>
+  <input type="range" min="0" max="255" value="0" class="slider" id="redRange">
+  <label>Zöld</label>
+  <input type="range" min="0" max="255" value="0" class="slider" id="greenRange">
+  <label>Kék</label>
+  <input type="range" min="0" max="255" value="0" class="slider" id="blueRange">
 
-  
-  let r=document.getElementById("myRange").value;
-  let g=document.getElementById("myRange2").value;
-  let b=document.getElementById("myRange3").value;
-  let color='rgb('+r+','+g+','+b+')'
-  document.getElementById('container').style.backgroundColor=color;
-  document.getElementById('colorOutput').innerHTML=': '+ color;}
-  document.getElementById('myRange').addEventListener('input',changeColor)
-  document.getElementById('myRange2').addEventListener('input',changeColor)
-  document.getElementById('myRange3').addEventListener('input',changeColor)
-  
-    let x=0;
-    function handleClick(event) {
-      if(x=0){
-        document.getElementById("gomb").innerText="törlés";
-        x++;
+  <script>
+
+    function changeColor() {
+      let r = document.getElementById("redRange").value;
+      let g = document.getElementById("greenRange").value;
+      let b = document.getElementById("blueRange").value;
+      let color = `rgb(${r},${g},${b})`;
+
+      document.getElementById('formContainer').style.backgroundColor = color;
+      document.getElementById('colorOutput').innerText = `: ${color}`;
+    }
+
+    document.getElementById('redRange').addEventListener('input', changeColor);
+    document.getElementById('greenRange').addEventListener('input', changeColor);
+    document.getElementById('blueRange').addEventListener('input', changeColor);
+
+    let isSaved = false;
+    function handleForm(event) {
+      event.preventDefault();
+
+      if (!isSaved) {
+        document.getElementById("mentesGomb").innerText = "Törlés";
+        isSaved = true;
+      } else {
+        document.getElementById("mentesGomb").innerText = "Mentés";
+        isSaved = false;
       }
-      else{
-        document.getElementById("gomb").innerText="Mentés";
-        x--;
-      }
-      event.preventDefault(); 
-      let a = document.getElementById("elso").value;
-      let b = document.getElementById("masodik").value;
-      let c = document.getElementById("harmadik").value;
-      let d = document.getElementById("negyedik").value;
-      let e = document.getElementById("otodik").value;
 
+      let nev = document.getElementById("nev").value;
+      let iranyitoszam = document.getElementById("iranyitoszam").value;
+      let telepules = document.getElementById("telepules").value;
+      let kozterulet = document.getElementById("kozterulet").value;
+      let hazszam = document.getElementById("hazszam").value;
 
-      localStorage.setItem("név", a || "N/A");
-      localStorage.setItem("irányítószám", b || "N/A");
-      localStorage.setItem("település", c || "N/A");
-      localStorage.setItem("közterület", d || "N/A");
-      localStorage.setItem("házszám", e || "N/A");
-
-      console.log("Név:", a || "N/A");
-      console.log("Irányítószám:", b || "N/A");
-      console.log("Település:", c || "N/A");
-      console.log("Közterület:", d || "N/A");
-      console.log("Házszám:", e || "N/A");
+      localStorage.setItem("nev", nev || "N/A");
+      localStorage.setItem("iranyitoszam", iranyitoszam || "N/A");
+      localStorage.setItem("telepules", telepules || "N/A");
+      localStorage.setItem("kozterulet", kozterulet || "N/A");
+      localStorage.setItem("hazszam", hazszam || "N/A");
 
       updateLabels();
     }
+
     window.onload = function() {
       updateLabels();
     };
 
+
     function updateLabels() {
-      document.getElementById("labelElso").innerHTML = "<li>Név: " + (localStorage.getItem("név")+"</li>" || "<li>N/A</li>");
-      document.getElementById("labelMasodik").innerHTML = "<li>Irányítószám: " + (localStorage.getItem("irányítószám")+"</li>" || "<li>N/A</li>");
-      document.getElementById("labelHarmadik").innerHTML = "<li>Település: " + (localStorage.getItem("település")+"</li>" || "<li>N/A</li>");
-      document.getElementById("labelNegyedik").innerHTML = "<li>Közterület: " + (localStorage.getItem("közterület")+"</li>" || "<li>N/A</li>");
-      document.getElementById("labelOtodik").innerHTML = "<li>házszám: " + (localStorage.getItem("házszám")+"</li>" || "<li>N/A</li>");
-      
+      document.getElementById("labelNev").innerHTML = "Név: " + (localStorage.getItem("nev") || "N/A");
+      document.getElementById("labelIranyitoszam").innerHTML = "Irányítószám: " + (localStorage.getItem("iranyitoszam") || "N/A");
+      document.getElementById("labelTelepules").innerHTML = "Település: " + (localStorage.getItem("telepules") || "N/A");
+      document.getElementById("labelKozterulet").innerHTML = "Közterület: " + (localStorage.getItem("kozterulet") || "N/A");
+      document.getElementById("labelHazszam").innerHTML = "Házszám: " + (localStorage.getItem("hazszam") || "N/A");
     }
   </script>
-
+</body>
 </html>
