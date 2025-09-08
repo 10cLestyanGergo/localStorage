@@ -24,7 +24,7 @@
 }
 button{
   width: 80vh;
-  background-color: brown;
+  background-color: lightgoldenrodyellow;
 }
   </style>
   </head>
@@ -38,7 +38,7 @@ button{
     <p> Házszám <input type="number" id="otodik" placeholder="23" /></p>
     
   </div>
-  <div class="container"><div class="center"><button type="submit" >Mentés</button></div></div>
+  <div class="container"><div class="center"><button type="submit" id="gomb">Mentés</button></div></div>
   </form>
 
 
@@ -73,8 +73,16 @@ button{
   document.getElementById('myRange2').addEventListener('input',changeColor)
   document.getElementById('myRange3').addEventListener('input',changeColor)
   
-
+    let x=0;
     function handleClick(event) {
+      if(x=0){
+        document.getElementById("gomb").innerText="törlés";
+        x++;
+      }
+      else{
+        document.getElementById("gomb").innerText="Mentés";
+        x--;
+      }
       event.preventDefault(); 
       let a = document.getElementById("elso").value;
       let b = document.getElementById("masodik").value;
@@ -102,11 +110,11 @@ button{
     };
 
     function updateLabels() {
-      document.getElementById("labelElso").innerHTML = "<ul> <li>Név: " + (localStorage.getItem("név")+"</li>" || "<li>N/A</li>");
-      document.getElementById("labelMasodik").innerHTML = "<ul> <li>Irányítószám: " + (localStorage.getItem("irányítószám")+"</li>" || "<li>N/A</li>");
-      document.getElementById("labelHarmadik").innerHTML = "<ul> <li>Település: " + (localStorage.getItem("település")+"</li>" || "<li>N/A</li>");
-      document.getElementById("labelNegyedik").innerHTML = "<ul> <li>Közterület: " + (localStorage.getItem("közterület")+"</li>" || "<li>N/A</li>");
-      document.getElementById("labelOtodik").innerHTML = "<ul> <li>házszám: " + (localStorage.getItem("házszám")+"</li>" || "<li>N/A</li>");
+      document.getElementById("labelElso").innerHTML = "<li>Név: " + (localStorage.getItem("név")+"</li>" || "<li>N/A</li>");
+      document.getElementById("labelMasodik").innerHTML = "<li>Irányítószám: " + (localStorage.getItem("irányítószám")+"</li>" || "<li>N/A</li>");
+      document.getElementById("labelHarmadik").innerHTML = "<li>Település: " + (localStorage.getItem("település")+"</li>" || "<li>N/A</li>");
+      document.getElementById("labelNegyedik").innerHTML = "<li>Közterület: " + (localStorage.getItem("közterület")+"</li>" || "<li>N/A</li>");
+      document.getElementById("labelOtodik").innerHTML = "<li>házszám: " + (localStorage.getItem("házszám")+"</li>" || "<li>N/A</li>");
       
     }
   </script>
