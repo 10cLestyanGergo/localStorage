@@ -2,47 +2,171 @@
 <html lang="hu">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Űrlap példa</title>
   <style>
-    #formContainer{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      background-color: antiquewhite;
-      padding: 10px;
-    }
-    p{
-      margin: 5px;
-    }
-    .center {
+    body {
+      background-color: #f9f5f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #444;
       margin: 0;
-      position: absolute;
-      left: 30%;
-      transform: translate(0%, -50%);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      align-items: flex-start;
     }
-    button{
-      width: 80vh;
-      background-color: lightgoldenrodyellow;
+
+    form {
+      background-color: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      max-width: 480px;
+      width: 100%;
+      box-sizing: border-box;
     }
-    body{
-      background-color: beige;
+
+    #formContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    p {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #555;
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      margin-top: 6px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: #6a8eae;
+      outline: none;
+      background-color: #f0f5fa;
+    }
+
+    .button-wrapper {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    button {
+      background-color: #6a8eae;
+      border: none;
+      color: white;
+      padding: 14px 38px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(106, 142, 174, 0.4);
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #54768b;
+      box-shadow: 0 6px 18px rgba(84, 118, 139, 0.6);
+    }
+
+    #labels {
+      margin-top: 35px;
+      background-color: #eef3f7;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 480px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      color: #333;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    #labels p {
+      margin: 8px 0;
+      font-weight: 500;
+    }
+
+    h2 {
+      margin-top: 40px;
+      font-weight: 700;
+      color: #6a8eae;
+    }
+
+    label {
+      font-weight: 600;
+      margin-right: 8px;
+      color: #555;
+    }
+
+    input[type="range"] {
+      vertical-align: middle;
+      margin: 0 12px 12px 0;
+      width: 180px;
+      accent-color: #6a8eae;
+      cursor: pointer;
+      height: 6px;
+      border-radius: 4px;
+      background: #d1d9e6;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      background: #6a8eae;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 4px rgba(106, 142, 174, 0.9);
+      border: none;
+      margin-top: -8px;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="range"]:focus::-webkit-slider-thumb {
+      background-color: #54768b;
+    }
+
+    #colorOutput {
+      font-weight: 600;
+      margin-left: 10px;
+      color: #444;
     }
   </style>
 </head>
 <body>
   <form onsubmit="handleForm(event)">
     <div id="formContainer">
-      <p>Név <input type="text" id="nev" placeholder="Gergő" /></p>
-      <p>Irányítószám <input type="number" id="iranyitoszam" placeholder="5400" /></p>
-      <p>Település <input type="text" id="telepules" placeholder="Mezőtúr" /></p>
-      <p>Közterület <input type="text" id="kozterulet" placeholder="Utca" /></p>
-      <p>Házszám <input type="number" id="hazszam" placeholder="23" /></p>
+      <p>Név
+        <input type="text" id="nev" placeholder="Gergő" />
+      </p>
+      <p>Irányítószám
+        <input type="number" id="iranyitoszam" placeholder="6724" />
+      </p>
+      <p>Település
+        <input type="text" id="telepules" placeholder="Szeged" />
+      </p>
+      <p>Közterület
+        <input type="text" id="kozterulet" placeholder="Damjanich utca" />
+      </p>
+      <p>Házszám
+        <input type="number" id="hazszam" placeholder="10" />
+      </p>
     </div>
-    <div class="container">
-      <div class="center">
-        <button type="submit" id="mentesGomb">Mentés</button>
-      </div>
+
+    <div class="button-wrapper">
+      <button type="submit" id="mentesGomb">Mentés</button>
     </div>
   </form>
 
@@ -54,30 +178,8 @@
     <p id="labelHazszam">Házszám: N/A</p>
   </div>
 
-  <h2>Színválasztás:<span id="colorOutput"></span></h2>
-  <label>Piros</label>
-  <input type="range" min="0" max="255" value="0" class="slider" id="redRange">
-  <label>Zöld</label>
-  <input type="range" min="0" max="255" value="0" class="slider" id="greenRange">
-  <label>Kék</label>
-  <input type="range" min="0" max="255" value="0" class="slider" id="blueRange">
-
   <script>
-
-    function changeColor() {
-      let r = document.getElementById("redRange").value;
-      let g = document.getElementById("greenRange").value;
-      let b = document.getElementById("blueRange").value;
-      let color = `rgb(${r},${g},${b})`;
-
-      document.getElementById('formContainer').style.backgroundColor = color;
-      document.getElementById('colorOutput').innerText = `: ${color}`;
-    }
-
-    document.getElementById('redRange').addEventListener('input', changeColor);
-    document.getElementById('greenRange').addEventListener('input', changeColor);
-    document.getElementById('blueRange').addEventListener('input', changeColor);
-
+    
     let isSaved = false;
     function handleForm(event) {
       event.preventDefault();
@@ -88,19 +190,31 @@
       } else {
         document.getElementById("mentesGomb").innerText = "Mentés";
         isSaved = false;
+        localStorage.removeItem("nev");
+        localStorage.removeItem("iranyitoszam");
+        localStorage.removeItem("telepules");
+        localStorage.removeItem("kozterulet");
+        localStorage.removeItem("hazszam");
+        document.getElementById("nev").value = "";
+        document.getElementById("iranyitoszam").value = "";
+        document.getElementById("telepules").value = "";
+        document.getElementById("kozterulet").value = "";
+        document.getElementById("hazszam").value = "";
       }
 
-      let nev = document.getElementById("nev").value;
-      let iranyitoszam = document.getElementById("iranyitoszam").value;
-      let telepules = document.getElementById("telepules").value;
-      let kozterulet = document.getElementById("kozterulet").value;
-      let hazszam = document.getElementById("hazszam").value;
+      if (isSaved) {
+        let nev = document.getElementById("nev").value;
+        let iranyitoszam = document.getElementById("iranyitoszam").value;
+        let telepules = document.getElementById("telepules").value;
+        let kozterulet = document.getElementById("kozterulet").value;
+        let hazszam = document.getElementById("hazszam").value;
 
-      localStorage.setItem("nev", nev || "N/A");
-      localStorage.setItem("iranyitoszam", iranyitoszam || "N/A");
-      localStorage.setItem("telepules", telepules || "N/A");
-      localStorage.setItem("kozterulet", kozterulet || "N/A");
-      localStorage.setItem("hazszam", hazszam || "N/A");
+        localStorage.setItem("nev", nev || "N/A");
+        localStorage.setItem("iranyitoszam", iranyitoszam || "N/A");
+        localStorage.setItem("telepules", telepules || "N/A");
+        localStorage.setItem("kozterulet", kozterulet || "N/A");
+        localStorage.setItem("hazszam", hazszam || "N/A");
+      }
 
       updateLabels();
     }
@@ -109,13 +223,12 @@
       updateLabels();
     };
 
-
     function updateLabels() {
-      document.getElementById("labelNev").innerHTML = "Név: " + (localStorage.getItem("nev") || "N/A");
-      document.getElementById("labelIranyitoszam").innerHTML = "Irányítószám: " + (localStorage.getItem("iranyitoszam") || "N/A");
-      document.getElementById("labelTelepules").innerHTML = "Település: " + (localStorage.getItem("telepules") || "N/A");
-      document.getElementById("labelKozterulet").innerHTML = "Közterület: " + (localStorage.getItem("kozterulet") || "N/A");
-      document.getElementById("labelHazszam").innerHTML = "Házszám: " + (localStorage.getItem("hazszam") || "N/A");
+      document.getElementById("labelNev").innerText = "Név: " + (localStorage.getItem("nev") || "N/A");
+      document.getElementById("labelIranyitoszam").innerText = "Irányítószám: " + (localStorage.getItem("iranyitoszam") || "N/A");
+      document.getElementById("labelTelepules").innerText = "Település: " + (localStorage.getItem("telepules") || "N/A");
+      document.getElementById("labelKozterulet").innerText = "Közterület: " + (localStorage.getItem("kozterulet") || "N/A");
+      document.getElementById("labelHazszam").innerText = "Házszám: " + (localStorage.getItem("hazszam") || "N/A");
     }
   </script>
 </body>
